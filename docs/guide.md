@@ -126,7 +126,7 @@ On each bottle's page, under **Settings**. They apply the next time a program st
 | Windows version | The version programs see (10, 8.1, 7, XP) | Windows 10 |
 | Synchronization | MSync, ESync or Off. MSync is fastest on macOS | MSync |
 | Retina mode | Full display resolution: sharper, harder on the GPU | Off |
-| FPS counter | Apple's Metal HUD over games: the frame rate only, or everything it measures. Shift-F9 hides and shows it in a game | Off |
+| FPS counter | Apple's Metal HUD over games: the frame rate only, or everything it measures. Games that draw with OpenGL (DirectX 9 games in Wine Staging bottles) get Cellar's own frame-rate counter at the top right instead. **Fn-Shift-F9** hides and shows either one in a game | Off |
 | Command as Control | ⌘C, ⌘V and the other ⌘ shortcuts work in Windows programs, and Option works as Alt | On |
 | Advertise AVX | For newer games that won't start without AVX | Off |
 | **DXVK** (Wine Staging) | DirectX 10 and 11 through DXVK. Needed for DirectX 11 games | **On** |

@@ -2,6 +2,11 @@
 
 Downloads are on the [releases page](https://github.com/alimicious/cellar/releases). Versions before 1.2.4 were shared directly and aren't published here.
 
+## 1.5.2 (2026-11-01)
+- **An FPS counter for every game.** Apple's FPS counter only appears in games that draw with Metal, so DirectX 9 games in Wine Staging bottles, like Left 4 Dead 2, had none. With the **FPS counter** on, Cellar now shows their frame rate itself, in a small panel at the top right of the screen.
+- **The FPS shortcut is Fn-Shift-F9** on a Mac keyboard, where F9 is a media key. It works for Apple's counter and for Cellar's new one.
+- **Known issue:** Cellar's counter may not show over a game that changes the screen's resolution to go full screen. Play in a window or borderless window to see it.
+
 ## 1.5.1 (2026-10-29)
 - **Persona 3 Reload still crashing after the update?** Updating Cellar doesn't change bottles you already have, so a game in a Wine Staging bottle still crashes. Cellar now says so when a DirectX 12 game crashes in a bottle that can't run it, and shows four steps, each with its button: download **Wine with D3DMetal**, make a new bottle on it, install Steam there and sign in, install the game there and press Play.
 - **Copy It Over** brings an installed Steam game across from the old bottle instead of downloading it again. It's an APFS copy: instant, with no extra disk space.
