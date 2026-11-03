@@ -86,7 +86,7 @@ You can install both, and give each bottle the runtime that suits it.
 
 **Won't run:** games with kernel-level anti-cheat, such as Valorant, Fortnite, and many online shooters and battle royales. No translation layer can run them.
 
-**Not yet: games that draw with OpenGL** themselves, rather than DirectX. The Wine version Cellar uses hides most of the Mac's OpenGL features from them, so they crash or say the graphics card is too old. A newer Wine fixes part of this. DirectX games, DirectX 9 included, aren't affected.
+**Not yet: games that draw with OpenGL** themselves, rather than DirectX. The Wine version Cellar uses hides most of the Mac's OpenGL features from them, so they crash or say the graphics card is too old. A newer Wine fixes part of this. From 1.5.3, Cellar tells you when a game draws with OpenGL. DirectX games, DirectX 9 included, aren't affected.
 
 Tried a game? Open an [issue](https://github.com/alimicious/cellar/issues) with how it went, so this list can grow.
 

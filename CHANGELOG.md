@@ -2,6 +2,10 @@
 
 Downloads are on the [releases page](https://github.com/alimicious/cellar/releases). Versions before 1.2.4 were shared directly and aren't published here.
 
+## 1.5.3 (2026-11-03)
+- **Cellar tells you when a game draws with OpenGL.** Those games don't run in Wine Staging bottles yet: the Wine version Cellar uses hides most of the Mac's OpenGL features from them, so they crash or say the graphics card is too old. Balatro and Geometry Dash were tested and both fail. Cellar now says so before you play, when Steam starts one, and on the bottle's page. If the game has a Mac version, play that.
+- DirectX games, DirectX 9 included, aren't affected.
+
 ## 1.5.2 (2026-11-01)
 - **An FPS counter for every game.** Apple's FPS counter only appears in games that draw with Metal, so DirectX 9 games in Wine Staging bottles, like Left 4 Dead 2, had none. With the **FPS counter** on, Cellar now shows their frame rate itself, in a small panel at the top right of the screen.
 - **The FPS shortcut is Fn-Shift-F9** on a Mac keyboard, where F9 is a media key. It works for Apple's counter and for Cellar's new one.
