@@ -153,6 +153,7 @@ Try these in order.
 | "Failed to initialize graphics" or a DirectX 11 error (Wine Staging) | Check **DXVK** is on in the bottle's settings |
 | DirectX 12 game won't start (Wine Staging) | Make a **Wine with D3DMetal** bottle, install Steam there and play it from that bottle. From 1.5.1 Cellar shows these steps, and **Copy It Over** brings an installed Steam game across without downloading it again. Some games also run with Launch Options `-dx11`, but not Persona 3 Reload |
 | Persona 3 Reload still crashes after updating Cellar | Updating doesn't change existing bottles: one made with Wine Staging stays on it. Follow the row above |
+| An OpenGL game crashes at start, or says "No OpenGL framebuffer support" | Cellar's Wine can't run games that draw with OpenGL yet: it hides most of the Mac's OpenGL features from them. Play the game's Mac version if it has one |
 | Microphone doesn't work | Allow it when macOS asks. If you clicked Don't Allow: **System Settings → Privacy & Security → Microphone → Cellar** on, then restart the game |
 | Sound comes out of the speakers with headphones on | Connect headphones before opening Steam or the game, or quit and reopen it after switching |
 | Closes right away | Turn on **Advertise AVX** |
