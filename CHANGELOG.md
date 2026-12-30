@@ -2,6 +2,15 @@
 
 Downloads are on the [releases page](https://github.com/alimicious/cellar/releases). Versions before 1.2.4 were shared directly and aren't published here.
 
+## 1.5.4 (2026-12-30)
+- **Wine Staging downloads again.** Installing it failed with "The download failed (HTTP 404)" because the file had been renamed. Cellar now also checks that it got the right file before unpacking it.
+- **Wine with D3DMetal can be installed again, with one extra step.** The copy of Apple's D3DMetal that Cellar used to download was taken down. You now get it from Apple yourself: click **Set Up** under **Runtimes**, download "Evaluation environment for Windows games 4" from Apple's site (you need to sign in with an Apple Account), and choose the `.dmg`. Cellar checks it and puts it in place. If you already have Wine with D3DMetal installed, nothing changes.
+- **Clearer errors.** If a download is gone, Cellar says so. If Wine can't start because **Rosetta** is missing, Cellar tells you before it makes the bottle.
+- **More games show up by themselves.** Cellar finds Unreal Engine games that keep their program deep in their folder, like **Persona 3 Reload**, and uses Steam's names for your games.
+- **Playtime** is no longer counted twice when the same game is in two bottles.
+- **A new app icon.**
+- **Updates are signed with a new key.** You can update straight to this version, or any later one, from 1.2.5 or newer.
+
 ## 1.5.3 (2026-11-03)
 - **Cellar tells you when a game draws with OpenGL.** Those games don't run in Wine Staging bottles yet: the Wine version Cellar uses hides most of the Mac's OpenGL features from them, so they crash or say the graphics card is too old. Balatro and Geometry Dash were tested and both fail. Cellar now says so before you play, when Steam starts one, and on the bottle's page. If the game has a Mac version, play that.
 - DirectX games, DirectX 9 included, aren't affected.

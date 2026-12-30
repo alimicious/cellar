@@ -2,7 +2,7 @@
 
 From nothing to playing a Windows Steam game in about 15 minutes. Back to the [README](../README.md).
 
-**The short version:** install Rosetta → install Cellar → **Runtimes** → download **Wine with D3DMetal** (Wine Staging on an Intel Mac) → **⌘N**: make a bottle on it → **Install Steam** → sign in → install a game → **Play**.
+**The short version:** install Rosetta → install Cellar → **Runtimes** → download **Wine Staging**, or set up **Wine with D3DMetal** for DirectX 12 games → **⌘N**: make a bottle on it → **Install Steam** → sign in → install a game → **Play**.
 
 ## Contents
 1. [Before you start](#before-you-start)
@@ -33,7 +33,7 @@ From nothing to playing a Windows Steam game in about 15 minutes. Back to the [R
 
 ## 1. Install Rosetta
 
-Skip this if you've run an Intel app on this Mac before. Otherwise, in Terminal:
+Skip this if you've run an Intel app on this Mac recently. Otherwise, or if Cellar says it can't start Wine, run this in Terminal:
 
 ```bash
 softwareupdate --install-rosetta --agree-to-license
@@ -48,10 +48,14 @@ softwareupdate --install-rosetta --agree-to-license
 ## 3. Get a runtime
 
 1. Click the **Runtimes** button in the dock at the bottom-left of the sidebar.
-2. Click **Download** on the runtime you need. You can have more than one. For **Wine with D3DMetal**, Cellar first asks you to accept Apple's licence for D3DMetal, which it downloads alongside.
+2. Click **Download** on the runtime you need. You can have more than one. **Wine Staging** is the quickest to start with. **Wine with D3DMetal** has a **Set Up** button instead, because it needs a file from Apple:
+   - Click **Open Site** and sign in with your Apple Account. It opens the right search on [Apple's site](https://developer.apple.com/download/all/?q=Evaluation%20environment%20for%20Windows%20games).
+   - Download **Evaluation environment for Windows games 4**. If there are several, take the newest that starts with 4.
+   - Back in Cellar, click **Choose…** and pick the `.dmg`. You don't need to open it.
+   - Click **Download Wine**.
 3. Wait for the download, then **Unpacking…**, then **✓ Installed**. On a fast connection that's a minute or two.
 
-| | **Wine with D3DMetal** (554 MB) | **Wine Staging** (184 MB) | **Game Porting Toolkit** (228 MB) |
+| | **Wine with D3DMetal** (458 MB, plus Apple's file) | **Wine Staging** (184 MB) | **Game Porting Toolkit** (228 MB) |
 |---|---|---|---|
 | **Steam** | ✅ | ✅ | ❌ The current Steam client crashes on it |
 | DirectX 11 games | ✅ through D3DMetal | ✅ through DXVK | ✅ through D3DMetal |
