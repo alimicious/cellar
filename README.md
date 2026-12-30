@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" width="128" height="128" alt="Cellar's icon">
+  <img src="assets/icon-original.png" width="128" height="128" alt="Cellar's icon">
 </p>
 
 <h1 align="center">Cellar</h1>
