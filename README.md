@@ -125,6 +125,7 @@ Everything else, like Steam itself and your games, talks to its own servers as i
 |---|---|
 | "The download failed (HTTP 404)" when installing a runtime | Update to Cellar 1.5.4 or later. Older versions look for files that have moved |
 | "This Mac couldn't start the Intel version of Wine" | Rosetta is missing. Run `softwareupdate --install-rosetta --agree-to-license` in Terminal, even if you've installed it before |
+| "That copy of D3DMetal 4.0b4 is missing nvngx.dll" | Update to Cellar 1.5.5 or later, then choose Apple's `.dmg` again |
 | The EA app won't finish installing (Wine Staging) | Its installer runs a 32-bit .NET program, which hangs in Wine Staging on newer Macs because of a Rosetta bug. The Wine in **Wine with D3DMetal** has a workaround for it |
 | Steam's window is black | **Wine Tools → Stop All Windows Programs**, then open Steam from Cellar again |
 | Steam opens for a few seconds, then closes | The bottle uses the Game Porting Toolkit. Make a **Wine with D3DMetal** bottle for Steam (**Wine Staging** on an Intel Mac) |

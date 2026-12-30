@@ -2,6 +2,9 @@
 
 Downloads are on the [releases page](https://github.com/alimicious/cellar/releases). Versions before 1.2.4 were shared directly and aren't published here.
 
+## 1.5.5 (2026-12-30)
+- **Apple's D3DMetal 4.0 beta 4 works in Set Up.** Cellar 1.5.4 refused it with "missing nvngx.dll". Apple ships that file under another name, and Cellar now knows both. It's only for DLSS, so a download without it is fine too.
+
 ## 1.5.4 (2026-12-30)
 - **Wine Staging downloads again.** Installing it failed with "The download failed (HTTP 404)" because the file had been renamed. Cellar now also checks that it got the right file before unpacking it.
 - **Wine with D3DMetal can be installed again, with one extra step.** The copy of Apple's D3DMetal that Cellar used to download was taken down. You now get it from Apple yourself: click **Set Up** under **Runtimes**, download "Evaluation environment for Windows games 4" from Apple's site (you need to sign in with an Apple Account), and choose the `.dmg`. Cellar checks it and puts it in place. If you already have Wine with D3DMetal installed, nothing changes.
