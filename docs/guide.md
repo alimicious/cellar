@@ -55,14 +55,14 @@ softwareupdate --install-rosetta --agree-to-license
    - Click **Download Wine**.
 3. Wait for the download, then **Unpacking…**, then **✓ Installed**. On a fast connection that's a minute or two.
 
-| | **Wine with D3DMetal** (458 MB, plus Apple's file) | **Wine Staging** (184 MB) | **Game Porting Toolkit** (228 MB) |
-|---|---|---|---|
-| **Steam** | ✅ | ✅ | ❌ The current Steam client crashes on it |
-| DirectX 11 games | ✅ through D3DMetal | ✅ through DXVK | ✅ through D3DMetal |
-| DirectX 12 games | ✅ through D3DMetal 4.0 (beta) | ❌ No good path | ✅ through D3DMetal 3.0 |
-| DirectX 9 and older games, regular apps | ✅ | ✅ | ✅ |
-| Macs | Apple silicon only | Apple silicon and Intel | Apple silicon only |
-| Best for | **Steam** and its games, DirectX 12 | Steam on Intel Macs, older games | Games from installers, without Steam |
+| | **Wine with D3DMetal** (458 MB, plus Apple's file) | **Wine with DXMT** (458 MB) | **Wine Staging** (184 MB) | **Game Porting Toolkit** (228 MB) |
+|---|---|---|---|---|
+| **Steam** | ✅ | ✅ | ✅ | ❌ The current Steam client crashes on it |
+| DirectX 11 games | ✅ through D3DMetal | ✅ through DXMT | ✅ through DXVK | ✅ through D3DMetal |
+| DirectX 12 games | ✅ through D3DMetal 4.0 (beta) | ❌ | ❌ No good path | ✅ through D3DMetal 3.0 |
+| DirectX 9 and older games, regular apps | ✅ | ✅ | ✅ | ✅ |
+| Macs | Apple silicon only | Apple silicon only | Apple silicon and Intel | Apple silicon only |
+| Best for | **Steam** and its games, DirectX 12 | Games that need the **EA app** | Steam on Intel Macs, older games | Games from installers, without Steam |
 
 ## 4. Create a bottle
 
@@ -84,6 +84,14 @@ softwareupdate --install-rosetta --agree-to-license
 3. Play from Steam. Multiplayer and lobbies work. The first time you play a game, Steam may show **Running install script** for about a minute while it installs Visual C++ and DirectX for it.
 
 > **Always open Steam from Cellar.** Steam's updates undo the fix that lets its windows draw. Cellar puts it back every time it opens Steam, so open Steam from Cellar, not from anywhere else.
+
+### Games that need the EA app
+These need a bottle of their own, and Cellar makes it for you (1.6.0 and later, Apple silicon):
+1. Choose **File → Set Up EA Games…** and click **Set Up**. Cellar downloads **Wine with DXMT** (458 MB), makes a bottle called **EA Games**, installs Steam, brings over EA games you already have in other bottles without downloading them again, and installs the EA app from the game. Leave it to work: it takes a few minutes. If a step fails, **Continue** carries on from there.
+2. Click **Open Steam**, and sign in to Steam and the EA app. The EA app may close and open again by itself the first time, while it updates.
+3. Play from Steam. No EA game yet? Install it from Steam in this bottle, and Steam installs the EA app when you first play it.
+
+> **Open Steam from Cellar here too.** Cellar opens the EA app along with it, in a way that lets its window draw.
 
 ### From an installer (GOG, standalone games)
 1. Click **Run Program…** (⌘O), or **+** in the dock → **Run Program**, and pick the game's `setup.exe` or `.msi`.
@@ -153,6 +161,7 @@ Try these in order.
 |---|---|
 | Steam's window is black | **Wine Tools → Stop All Windows Programs**, then open Steam from Cellar again |
 | Steam opens for a few seconds, then closes | The bottle uses the Game Porting Toolkit. Make a **Wine with D3DMetal** bottle for Steam (**Wine Staging** on an Intel Mac) |
+| The EA app stalls while installing, crashes or is blank | It needs a bottle of its own. Choose **File → Set Up EA Games…** (Cellar 1.6.0 and later, Apple silicon). It sets everything up and brings over EA games you already have, without downloading them again |
 | "Failed to load steamui.dll" | Steam's first update never ran. Click OK, **Wine Tools → Stop All Windows Programs**, then open Steam from Cellar: it finishes the update before Steam opens (1.2.1 and later) |
 | "Failed to initialize graphics" or a DirectX 11 error (Wine Staging) | Check **DXVK** is on in the bottle's settings |
 | DirectX 12 game won't start (Wine Staging) | Make a **Wine with D3DMetal** bottle, install Steam there and play it from that bottle. From 1.5.1 Cellar shows these steps, and **Copy It Over** brings an installed Steam game across without downloading it again. Some games also run with Launch Options `-dx11` |

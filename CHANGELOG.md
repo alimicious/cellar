@@ -1,6 +1,12 @@
 # What's new in Cellar
 
-Downloads are on the [releases page](https://github.com/alimicious/cellar/releases). Versions before 1.2.4 were shared directly and aren't published here.
+Downloads are on the [releases page](https://github.com/alimicious/cellar/releases). Versions before 1.2.4 aren't available to download.
+
+## 1.6.0 (2026-12-31)
+- **Set up EA games in one go.** **File → Set Up EA Games…** downloads the right Wine, makes a bottle, installs Steam and the EA app, and brings over EA games you already have in another bottle without downloading them again. Then you sign in to Steam and the EA app, and play.
+- **New runtime: Wine with DXMT** (458 MB, Apple silicon). It runs Steam, DirectX 10 and 11 games and the EA app, with nothing to get from Apple.
+- **The EA app opens properly** in a Wine with DXMT bottle: no blank windows, no freezing while Steam starts, and Cellar opens it again if it crashes at start or after it updates itself.
+- **Cellar tells you** when an EA game is in a bottle where the EA app can't work, with a **Set Up…** button next to it.
 
 ## 1.5.6 (2026-12-31)
 - **The original Cellar icon is back**: the wine swirl, instead of the glass C from 1.5.4.
@@ -69,7 +75,7 @@ Downloads are on the [releases page](https://github.com/alimicious/cellar/releas
 - Cellar is now signed with its own certificate, so macOS remembers permissions such as the microphone across updates. It asks once more after you install 1.2.5.
 
 ## 1.2.4 (2026-10-29)
-- **Check for Updates** looks at this public repository, so it can find new versions. Before, it looked somewhere only the developer could see and always said there was no release.
+- **Check for Updates** looks at this public repository, so it finds new versions. Before, it always said there was no release.
 
 ## 1.2.3 (2026-10-29)
 - **Microphone works.** macOS now asks once, the first time a game or Steam uses it. Before, it turned Cellar down without asking.

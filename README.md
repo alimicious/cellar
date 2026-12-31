@@ -23,6 +23,7 @@
 - **Keeps games apart in bottles.** Each bottle is its own Windows install with its own C: drive and settings, stored as one folder.
 - **Runs the current Windows Steam client:** sign-in, library, downloads, multiplayer and lobbies. **Install Steam** sets it up in one click, along with the fixes Steam needs to run on a Mac.
 - **Runs DirectX 11 and 12 games, Steam included,** through Apple's D3DMetal with the **Wine with D3DMetal** runtime (new in 1.5.0), or DirectX 11 through DXVK with Wine Staging.
+- **Sets up EA games in one go** (new in 1.6.0). **File → Set Up EA Games…** makes a bottle with Steam and the EA app ready to sign in to.
 - **Shows your games as covers.** Steam games get their box art, and everything else gets a cover made from its icon. Play, set launch options or pin a game from its cover.
 - **Per-bottle settings:** Windows version, MSync/ESync, Retina mode, an FPS counter, ⌘ as Ctrl, AVX, DXVK and ray tracing.
 - **Game Settings for each game:** override any of those for one game, and add launch options like `-dx11`.
@@ -58,20 +59,22 @@
 3. **Install Steam.** On the bottle's page, click **Install Steam**. Cellar installs Steam and lets it update itself (about 330 MB, shown as *Updating Steam…*), then puts in the fix that lets its windows draw.
 4. **Sign in and play.** Open Steam **from Cellar**, sign in (the QR code with the Steam mobile app works), install a game, and press **Play**.
 
+**Playing an EA game?** Skip these steps: choose **File → Set Up EA Games…** and click **Set Up**. When it's done, sign in to Steam and the EA app.
+
 Games from installers (GOG, standalone games): **Run Program…** (⌘O) and pick the game's `setup.exe` or `.msi`.
 
 The [setup guide](docs/guide.md) covers every step, all the settings and what to do when a game won't start.
 
 ## Which runtime?
 
-| | **Wine with D3DMetal** (458 MB, plus Apple's file) | **Wine Staging** (184 MB) | **Game Porting Toolkit** (228 MB) |
-|---|---|---|---|
-| **Steam** | ✅ | ✅ | ❌ The current Steam client crashes on it |
-| DirectX 11 games | ✅ through D3DMetal | ✅ through DXVK | ✅ through D3DMetal |
-| DirectX 12 games | ✅ through D3DMetal 4.0 (beta) | ❌ No good path | ✅ through D3DMetal 3.0 |
-| DirectX 9 and older, regular apps | ✅ | ✅ | ✅ |
-| Macs | Apple silicon only | Apple silicon and Intel | Apple silicon only |
-| Best for | **Steam** and its games, DirectX 12 | Steam on Intel Macs, older games | Games from installers, without Steam |
+| | **Wine with D3DMetal** (458 MB, plus Apple's file) | **Wine with DXMT** (458 MB) | **Wine Staging** (184 MB) | **Game Porting Toolkit** (228 MB) |
+|---|---|---|---|---|
+| **Steam** | ✅ | ✅ | ✅ | ❌ The current Steam client crashes on it |
+| DirectX 11 games | ✅ through D3DMetal | ✅ through DXMT | ✅ through DXVK | ✅ through D3DMetal |
+| DirectX 12 games | ✅ through D3DMetal 4.0 (beta) | ❌ | ❌ No good path | ✅ through D3DMetal 3.0 |
+| DirectX 9 and older, regular apps | ✅ | ✅ | ✅ | ✅ |
+| Macs | Apple silicon only | Apple silicon only | Apple silicon and Intel | Apple silicon only |
+| Best for | **Steam** and its games, DirectX 12 | Games that need the **EA app** | Steam on Intel Macs, older games | Games from installers, without Steam |
 
 You can install both, and give each bottle the runtime that suits it.
 
@@ -80,6 +83,7 @@ You can install both, and give each bottle the runtime that suits it.
 | | Where to play it |
 |---|---|
 | DirectX 9 to 11 games | ✅ Wine Staging or Wine with D3DMetal |
+| Games that need the EA app | ✅ Wine with DXMT, through **File → Set Up EA Games…** |
 | DirectX 12 games | ✅ Wine with D3DMetal |
 | Games that draw with OpenGL | ❌ Not yet. If the game has a Mac version, play that |
 | Games with kernel-level anti-cheat, like many online shooters and battle royales | ❌ No translation layer can run them |
@@ -89,7 +93,7 @@ Games differ, so one that fits the table can still have problems. If something d
 ## Updates
 
 - **From 1.2.5:** when there's a new version, a card offers **Update and Restart**. Cellar also checks once a day when it opens, and on **Cellar → Check for Updates…**.
-- **Signed releases.** Each release has `Cellar-x.y.z.zip` and Ed25519 signatures of it, made with keys that never leave the developer's Mac: `.zip.sig2` for Cellar 1.5.4 and later, and `.zip.sig` for older versions. Any version from 1.2.5 can update straight to the latest.
+- **Signed releases.** Each release has `Cellar-x.y.z.zip` and Ed25519 signatures of it, made with private keys that are never published: `.zip.sig2` for Cellar 1.5.4 and later, and `.zip.sig` for older versions. Any version from 1.2.5 can update straight to the latest.
 - **What Cellar checks before installing:** the signature (against the public key built into the app), the app's identity, the version and the code signature. If anything doesn't match, nothing is installed.
 - **Open games keep running** while Cellar restarts.
 - **1.2.4 and older** can't install updates, so download the new zip and replace the app by hand once.
@@ -106,6 +110,7 @@ Cellar has no accounts, ads or analytics. It contacts:
 |---|---|---|
 | You download a runtime | [Wine Staging 11.18](https://github.com/Gcenx/macOS_Wine_builds) or the [Game Porting Toolkit 3.0-3](https://github.com/Gcenx/game-porting-toolkit) | GitHub (builds by Gcenx) |
 | You download Wine with D3DMetal | [winecx-gptk 4.8.1](https://github.com/dappermint/winecx-gptk) (Wine 11.19), checked against a fixed checksum. You download Apple's D3DMetal 4 yourself, and Cellar checks Apple's signature on it | GitHub, and Apple in your browser |
+| You download Wine with DXMT, or set up EA games | The same [winecx-gptk 4.8.1](https://github.com/dappermint/winecx-gptk), without anything from Apple | GitHub |
 | You create a Wine Staging bottle | [DXVK-macOS](https://github.com/Gcenx/DXVK-macOS) 1.10.3 | GitHub |
 | You click Install Steam | Steam's installer | Valve |
 | Your bottle has Steam games | Their box art, looked up by Steam app ID | Valve's Steam store |
@@ -120,7 +125,7 @@ Everything else, like Steam itself and your games, talks to its own servers as i
 | "The download failed (HTTP 404)" when installing a runtime | Update to Cellar 1.5.4 or later. Older versions look for files that have moved |
 | "This Mac couldn't start the Intel version of Wine" | Rosetta is missing. Run `softwareupdate --install-rosetta --agree-to-license` in Terminal, even if you've installed it before |
 | "That copy of D3DMetal 4.0b4 is missing nvngx.dll" | Update to Cellar 1.5.5 or later, then choose Apple's `.dmg` again |
-| The EA app stalls while installing (Wine Staging) | Its installer hangs in Wine Staging on newer Macs because of a Rosetta bug. Make a **Wine with D3DMetal** bottle for EA games and install Steam there. You don't have to download the game again: with Steam closed, copy its folder from `steamapps/common`, and its `appmanifest_….acf` from `steamapps`, into the new bottle (**C: Drive** opens each one) |
+| The EA app stalls while installing, crashes or is blank | It needs a bottle of its own. Choose **File → Set Up EA Games…** (Cellar 1.6.0 and later, Apple silicon). It sets everything up and brings over EA games you already have, without downloading them again |
 | Steam's window is black | **Wine Tools → Stop All Windows Programs**, then open Steam from Cellar again |
 | Steam opens for a few seconds, then closes | The bottle uses the Game Porting Toolkit. Make a **Wine with D3DMetal** bottle for Steam (**Wine Staging** on an Intel Mac) |
 | A DirectX 12 game won't start, or says DX12 isn't supported | It's in a Wine Staging bottle. Make a **Wine with D3DMetal** bottle, install Steam there and play it from that bottle. Cellar 1.5.1 and later shows these steps when it happens |
@@ -140,9 +145,9 @@ More in the [setup guide](docs/guide.md#if-a-game-wont-start).
 
 **Is Cellar free?** Yes.
 
-**Does Cellar include Wine?** No. Cellar is the app around it. It downloads Wine builds made by [Gcenx](https://github.com/Gcenx), the same builds many Mac Wine tools use. Wine with D3DMetal comes from [dappermint's build](https://github.com/dappermint/winecx-gptk) of CodeWeavers' open-source CrossOver changes on Wine 11.19.
+**Does Cellar include Wine?** No. Cellar is the app around it. It downloads Wine builds made by [Gcenx](https://github.com/Gcenx), the same builds many Mac Wine tools use. Wine with D3DMetal and Wine with DXMT come from [dappermint's build](https://github.com/dappermint/winecx-gptk) of CodeWeavers' open-source CrossOver changes on Wine 11.19.
 
-**Why does macOS warn about it?** Cellar is signed but not notarized by Apple, which needs a paid developer account. **Open Anyway** is needed once for a downloaded zip. Updates installed by Cellar itself don't ask.
+**Why does macOS warn about it?** Cellar is signed but not notarized by Apple. **Open Anyway** is needed once for a downloaded zip. Updates installed by Cellar itself don't ask.
 
 **Where are my games and saves?** In their bottle, under `~/Library/Application Support/Cellar/Bottles/`. Updating Cellar never touches them.
 
@@ -156,8 +161,9 @@ Cellar is a front end. The hard work is done by these projects, which keep their
 
 - [Wine](https://www.winehq.org) (LGPL), through [Gcenx's macOS builds](https://github.com/Gcenx/macOS_Wine_builds) and [dappermint's winecx-gptk](https://github.com/dappermint/winecx-gptk), which carries [CodeWeavers](https://www.codeweavers.com)' open-source CrossOver changes
 - [DXVK](https://github.com/doitsujin/dxvk) (zlib licence), through [Gcenx's DXVK-macOS](https://github.com/Gcenx/DXVK-macOS)
+- [DXMT](https://github.com/3Shain/dxmt) by 3Shain, included in dappermint's Wine build
 - [MoltenVK](https://github.com/KhronosGroup/MoltenVK) (Apache 2.0), included in the Wine builds
 - Apple's **Game Porting Toolkit** and **D3DMetal**, which come under Apple's own licence. You download D3DMetal 4 from Apple yourself, with its licence, and Cellar doesn't pass it on
-- [Steam](https://store.steampowered.com) is Valve's. Cellar isn't affiliated with Valve, Apple, CodeWeavers or the Wine project
+- [Steam](https://store.steampowered.com) is Valve's. Cellar isn't affiliated with Valve, EA, Apple, CodeWeavers or the Wine project
 
-This repository holds release downloads and documentation. Cellar's source code is private.
+This repository holds Cellar's downloads and documentation.
