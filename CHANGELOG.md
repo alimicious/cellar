@@ -2,6 +2,9 @@
 
 Downloads are on the [releases page](https://github.com/alimicious/cellar/releases). Versions before 1.2.4 were shared directly and aren't published here.
 
+## 1.5.6 (2026-12-31)
+- **The original Cellar icon is back**: the wine swirl, instead of the glass C from 1.5.4.
+
 ## 1.5.5 (2026-12-30)
 - **Apple's D3DMetal 4.0 beta 4 works in Set Up.** Cellar 1.5.4 refused it with "missing nvngx.dll". Apple ships that file under another name, and Cellar now knows both. It's only for DLSS, so a download without it is fine too.
 
