@@ -12,36 +12,36 @@ Downloads are on the [releases page](https://github.com/alimicious/cellar/releas
 - **Wine Staging downloads again.** Installing it failed with "The download failed (HTTP 404)" because the file had been renamed. Cellar now also checks that it got the right file before unpacking it.
 - **Wine with D3DMetal can be installed again, with one extra step.** The copy of Apple's D3DMetal that Cellar used to download was taken down. You now get it from Apple yourself: click **Set Up** under **Runtimes**, download "Evaluation environment for Windows games 4" from Apple's site (you need to sign in with an Apple Account), and choose the `.dmg`. Cellar checks it and puts it in place. If you already have Wine with D3DMetal installed, nothing changes.
 - **Clearer errors.** If a download is gone, Cellar says so. If Wine can't start because **Rosetta** is missing, Cellar tells you before it makes the bottle.
-- **More games show up by themselves.** Cellar finds Unreal Engine games that keep their program deep in their folder, like **Persona 3 Reload**, and uses Steam's names for your games.
+- **More games show up by themselves.** Cellar finds Unreal Engine games that keep their program deep in their folder, and uses Steam's names for your games.
 - **Playtime** is no longer counted twice when the same game is in two bottles.
 - **A new app icon.**
 - **Updates are signed with a new key.** You can update straight to this version, or any later one, from 1.2.5 or newer.
 
 ## 1.5.3 (2026-11-03)
-- **Cellar tells you when a game draws with OpenGL.** Those games don't run in Wine Staging bottles yet: the Wine version Cellar uses hides most of the Mac's OpenGL features from them, so they crash or say the graphics card is too old. Balatro and Geometry Dash were tested and both fail. Cellar now says so before you play, when Steam starts one, and on the bottle's page. If the game has a Mac version, play that.
+- **Cellar tells you when a game draws with OpenGL.** Those games don't run in Wine Staging bottles yet: the Wine version Cellar uses hides most of the Mac's OpenGL features from them, so they crash or say the graphics card is too old. Cellar now says so before you play, when Steam starts one, and on the bottle's page. If the game has a Mac version, play that.
 - DirectX games, DirectX 9 included, aren't affected.
 
 ## 1.5.2 (2026-11-01)
-- **An FPS counter for every game.** Apple's FPS counter only appears in games that draw with Metal, so DirectX 9 games in Wine Staging bottles, like Left 4 Dead 2, had none. With the **FPS counter** on, Cellar now shows their frame rate itself, in a small panel at the top right of the screen.
+- **An FPS counter for every game.** Apple's FPS counter only appears in games that draw with Metal, so DirectX 9 games in Wine Staging bottles had none. With the **FPS counter** on, Cellar now shows their frame rate itself, in a small panel at the top right of the screen.
 - **The FPS shortcut is Fn-Shift-F9** on a Mac keyboard, where F9 is a media key. It works for Apple's counter and for Cellar's new one.
 - **Known issue:** Cellar's counter may not show over a game that changes the screen's resolution to go full screen. Play in a window or borderless window to see it.
 
 ## 1.5.1 (2026-10-29)
-- **Persona 3 Reload still crashing after the update?** Updating Cellar doesn't change bottles you already have, so a game in a Wine Staging bottle still crashes. Cellar now says so when a DirectX 12 game crashes in a bottle that can't run it, and shows four steps, each with its button: download **Wine with D3DMetal**, make a new bottle on it, install Steam there and sign in, install the game there and press Play.
+- **DirectX 12 game still crashing after the update?** Updating Cellar doesn't change bottles you already have, so a game in a Wine Staging bottle still crashes. Cellar now says so when a DirectX 12 game crashes in a bottle that can't run it, and shows four steps, each with its button: download **Wine with D3DMetal**, make a new bottle on it, install Steam there and sign in, install the game there and press Play.
 - **Copy It Over** brings an installed Steam game across from the old bottle instead of downloading it again. It's an APFS copy: instant, with no extra disk space.
-- A Wine Staging bottle with Persona 3 Reload installed says so on its page, with **Show Steps**.
+- A Wine Staging bottle with a game that needs DirectX 12 says so on its page, with **Show Steps**.
 - The launch doctor no longer suggests `-dx11` for games that ignore it.
 
 ## 1.5.0 (2026-10-29)
 - **New runtime: Wine with D3DMetal.** It runs **Steam** together with Apple's **D3DMetal**, for DirectX 11 and **DirectX 12**. Before, you had to pick one: the Game Porting Toolkit had D3DMetal but couldn't run Steam, and Wine Staging ran Steam but had no good DirectX 12.
-  - **Persona 3 Reload**, which crashed at start-up before, now plays from Steam's Play button. About 86 fps on average at its default settings on an M4 Pro.
+  - Games that run only on DirectX 12 now play from Steam's Play button.
   - Download it under **Runtimes** (554 MB, Apple silicon). Cellar asks you to accept Apple's D3DMetal licence first, then downloads D3DMetal 4.0 beta 3 alongside.
   - It's dappermint's build of Wine 11.19 with CodeWeavers' open-source CrossOver changes, which D3DMetal needs. Both downloads are checked against fixed checksums.
 - **Steam** works in the new runtime just like in Wine Staging: **Install Steam**, sign in, play.
 - **The launch doctor** points DirectX 12 games that fail in Wine Staging to the new runtime.
 
 ## 1.4.0 (2026-10-29)
-- **32-bit games get further.** Older games like Left 4 Dead 2 used to hang with no window. In Wine Staging bottles, DirectX 9 now draws through OpenGL, and Steam's overlay is off in 32-bit games (64-bit games keep it).
+- **32-bit games get further.** Older games used to hang with no window. In Wine Staging bottles, DirectX 9 now draws through OpenGL, and Steam's overlay is off in 32-bit games (64-bit games keep it).
 - **Updating from the wrong place:** if Cellar was opened straight from where it was unzipped, it now says to move it into Applications first, instead of a "read only" error.
 - **Known issue:** 32-bit games still often crash or hang at start on macOS 27, because of how Rosetta switches between 32- and 64-bit code.
 
@@ -53,7 +53,7 @@ Downloads are on the [releases page](https://github.com/alimicious/cellar/releas
   - your Mac is **short of memory** and swapping to disk
 
   You get a notification while the game is in front, and a **While you play** panel in the bottle.
-- We benchmarked Cellar's graphics settings on a demanding DirectX 11 game, and none made a real difference. A game's own quality setting and the four things above decide the frame rate.
+- A game's own quality setting and the four things above decide the frame rate.
 
 ## 1.3.0 (2026-10-29)
 - **Game Settings** for each game: Windows version, FPS counter, Retina mode, AVX, DXVK and launch options can follow the bottle or be set for that game alone. Find it under **⋯ Options** on the wheel.
